@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Dispositivo {
+  id            String   @id @default(uuid()) @db.Uuid
+  identificador String   @unique
+  modelo        String?
+  creadoEn      DateTime @default(now()) @map("creado_en") @db.Timestamptz(6)
+
+  eventos EventoImpacto[]
+
+  @@map("dispositivo")
+}
+
+model EventoImpacto {
+  id             String      @id @default(uuid()) @db.Uuid
+  dispositivoId  String      @map("dispositivo_id") @db.Uuid
+  dispositivo    Dispositivo @relation(fields: [dispositivoId], references: [id])
+  magnitud       Decimal     @db.Decimal(6, 2)
+  severidad      String
+  latitud        Float?
+  longitud       Float?
+  precisionM     Float?      @map("precision_m")
+  ocurridoEn     DateTime    @map("ocurrido_en") @db.Timestamptz(6)
+  recibidoEn     DateTime    @default(now()) @map("recibido_en") @db.Timestamptz(6)
+  claveCliente   String      @map("clave_cliente")
+
+  @@unique([dispositivoId, claveCliente], name: "dispositivoId_claveCliente")
+  @@index([ocurridoEn(sort: Desc)], name: "idx_evento_fecha")
+  @@map("evento_impacto")
+}

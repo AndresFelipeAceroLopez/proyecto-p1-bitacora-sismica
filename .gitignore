@@ -1,0 +1,21 @@
+# Node / API
+api/node_modules/
+api/.env
+api/dist/
+npm-debug.log*
+
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/android/
+app/ios/
+app/.idea/
+app/*.iml
+app/pubspec.lock
+
+# General
+.DS_Store
+*.log

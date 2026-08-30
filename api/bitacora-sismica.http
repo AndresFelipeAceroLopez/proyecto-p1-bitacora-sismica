@@ -1,0 +1,72 @@
+@base = http://localhost:3000
+
+### Salud
+GET {{base}}/api/salud
+
+### Registrar dispositivo
+POST {{base}}/api/dispositivos
+Content-Type: application/json
+
+{
+  "identificador": "equipo-demo-01",
+  "modelo": "Pixel 6a"
+}
+
+### Crear evento (guarda el id del dispositivo de la respuesta anterior)
+POST {{base}}/api/eventos
+Content-Type: application/json
+
+{
+  "dispositivoId": "PEGAR_ID_DEL_DISPOSITIVO",
+  "claveCliente": "clave-demo-001",
+  "magnitud": 22.7,
+  "severidad": "moderado",
+  "latitud": 4.65,
+  "longitud": -74.1,
+  "precisionM": 8.5,
+  "ocurridoEn": "2026-08-30T15:00:00Z"
+}
+
+### Reenviar el mismo evento: debe responder 200 y NO crear una fila nueva
+POST {{base}}/api/eventos
+Content-Type: application/json
+
+{
+  "dispositivoId": "PEGAR_ID_DEL_DISPOSITIVO",
+  "claveCliente": "clave-demo-001",
+  "magnitud": 22.7,
+  "severidad": "moderado",
+  "latitud": 4.65,
+  "longitud": -74.1,
+  "precisionM": 8.5,
+  "ocurridoEn": "2026-08-30T15:00:00Z"
+}
+
+### Subir cola pendiente en un solo envio
+POST {{base}}/api/eventos/lote
+Content-Type: application/json
+
+{
+  "eventos": [
+    {
+      "dispositivoId": "PEGAR_ID_DEL_DISPOSITIVO",
+      "claveCliente": "clave-demo-002",
+      "magnitud": 40.1,
+      "severidad": "fuerte",
+      "ocurridoEn": "2026-08-30T15:05:00Z"
+    },
+    {
+      "dispositivoId": "PEGAR_ID_DEL_DISPOSITIVO",
+      "claveCliente": "clave-demo-003",
+      "magnitud": 16.2,
+      "severidad": "leve",
+      "ocurridoEn": "2026-08-30T15:06:00Z"
+    }
+  ]
+}
+
+### Listar historico con filtros
+GET {{base}}/api/eventos?severidad=moderado&pagina=1&tamano=10
+
+### Resumen agregado por severidad y dia
+GET {{base}}/api/eventos/resumen
